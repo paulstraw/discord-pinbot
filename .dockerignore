@@ -1,0 +1,10 @@
+.git
+.gitignore
+node_modules
+dist
+coverage
+*.log
+.env
+.env.*
+.vscode
+.DS_Store

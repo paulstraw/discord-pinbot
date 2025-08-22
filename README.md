@@ -77,6 +77,32 @@ The bot will:
 **Intents**
 - `GatewayIntentBits.Guilds` (Message Content not required)
 
+---
+
+**Container / GHCR**
+
+- **Image location:** `ghcr.io/<owner>/<repo>`
+- **Tags:**
+  - `latest`: built from the default branch (`main`).
+  - `vX.Y.Z`: published when you push a matching Git tag (e.g., `v1.2.3`).
+  - `sha-<shortsha>`: published on every push.
+
+**Pull**
+- `docker pull ghcr.io/<owner>/<repo>:latest`
+
+**Run**
+- Minimal runtime env (bot only needs the token):
+  - `docker run --rm \
+      -e DISCORD_TOKEN=YOUR_BOT_TOKEN \
+      ghcr.io/<owner>/<repo>:latest`
+
+- If you also run the command registration script inside a container (not required for normal runtime), you would need:
+  - `-e DISCORD_APPLICATION_ID=YOUR_APP_ID`
+  - `-e DISCORD_GUILD_ID=YOUR_GUILD_ID` (optional; for fast per-guild registration)
+
+> Note: The container does not expose any ports. It connects to Discord's gateway. Ensure the bot has the correct permissions in your server (e.g., Manage Messages in threads where it operates).
+
+
 **Message URL Format**
 - Accepted: `https://discord.com/channels/<guildId>/<channelId>/<messageId>` (also `ptb.discord.com`, `canary.discord.com`).
 - Rejected: `@me` (DMs) — operate only in guild threads.
